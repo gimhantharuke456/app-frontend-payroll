@@ -1,17 +1,32 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { StyleSheet, View, Text, TouchableOpacity, ScrollView, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { clearAdminSession } from '../utils/storage';
 import { useEmployees } from '../hooks/useEmployees';
+import { usePayroll } from '../hooks/usePayroll';
 
 export default function DashboardScreen() {
   const router = useRouter();
   const { employees, fetchEmployees, loading } = useEmployees();
+  const { payrolls, loading: payrollLoading } = usePayroll();
+  const [payrollSummary, setPayrollSummary] = useState({ count: 0, totalPayout: 0, pending: 0, paid: 0 });
 
   useEffect(() => {
     fetchEmployees();
   }, [fetchEmployees]);
+
+  useEffect(() => {
+    if (payrolls.length > 0) {
+      const pending = payrolls.filter(p => p.paymentStatus === 'Pending').length;
+      const paid = payrolls.filter(p => p.paymentStatus === 'Paid').length;
+      const payout = payrolls.reduce((sum, p) => {
+        const gross = (p.basicSalary || 0) + (p.overtimePay || 0) + (p.bonus || 0) - (p.deductions || 0);
+        return sum + gross;
+      }, 0);
+      setPayrollSummary({ count: payrolls.length, totalPayout: payout, pending, paid });
+    }
+  }, [payrolls]);
 
   const onLogout = async () => {
     await clearAdminSession();
@@ -19,6 +34,8 @@ export default function DashboardScreen() {
   };
 
   const totalPayroll = employees.reduce((sum, emp) => sum + (emp.basicSalary || 0), 0);
+
+  const { count, totalPayout, pending, paid } = payrollSummary;
 
   return (
     <SafeAreaView style={styles.container}>
@@ -58,8 +75,8 @@ export default function DashboardScreen() {
 
         <Text style={styles.sectionTitle}>Management Modules</Text>
 
-        <TouchableOpacity 
-          style={styles.card} 
+        <TouchableOpacity
+          style={styles.card}
           onPress={() => router.push('/employees')}
         >
           <View style={[styles.iconContainer, { backgroundColor: '#E8F5E9' }]}>
@@ -72,9 +89,9 @@ export default function DashboardScreen() {
           <Text style={styles.arrow}>❯</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity 
-          style={styles.card} 
-          onPress={() => {/* Navigate to Payroll Management */}}
+        <TouchableOpacity
+          style={styles.card}
+          onPress={() => router.push('/payroll')}
         >
           <View style={[styles.iconContainer, { backgroundColor: '#F1F8E9' }]}>
             <Text style={styles.cardIcon}>💰</Text>
@@ -86,8 +103,42 @@ export default function DashboardScreen() {
           <Text style={styles.arrow}>❯</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity 
-          style={styles.card} 
+        <View style={styles.summaryCard}>
+          <Text style={styles.summaryTitle}>Payroll Summary</Text>
+          <View style={styles.summaryRow}>
+            <View style={styles.summaryItem}>
+              {payrollLoading ? (
+                <ActivityIndicator color="#fff" size="small" />
+              ) : (
+                <Text style={styles.summaryValue}>{count}</Text>
+              )}
+              <Text style={styles.summaryLabel}>Records</Text>
+            </View>
+            <View style={styles.divider} />
+            <View style={styles.summaryItem}>
+              {payrollLoading ? (
+                <ActivityIndicator color="#fff" size="small" />
+              ) : (
+                <Text style={styles.summaryValue}>LKR {(totalPayout / 1000000).toFixed(2)}M</Text>
+              )}
+              <Text style={styles.summaryLabel}>Total Payout</Text>
+            </View>
+          </View>
+          <View style={styles.summaryRow}>
+            <View style={styles.summaryItem}>
+              <Text style={styles.summaryValue}>{pending}</Text>
+              <Text style={styles.summaryLabel}>Pending</Text>
+            </View>
+            <View style={styles.divider} />
+            <View style={styles.summaryItem}>
+              <Text style={styles.summaryValue}>{paid}</Text>
+              <Text style={styles.summaryLabel}>Paid</Text>
+            </View>
+          </View>
+        </View>
+
+        <TouchableOpacity
+          style={styles.card}
           onPress={() => {/* Navigate to Reports */}}
         >
           <View style={[styles.iconContainer, { backgroundColor: '#C8E6C9' }]}>
@@ -108,6 +159,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#F9FBF9',
+    marginTop: 32,
   },
   header: {
     paddingTop: 10,

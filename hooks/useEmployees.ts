@@ -2,34 +2,40 @@ import { useState, useTransition, useEffect, useCallback } from 'react';
 import { getEmployees, createEmployee, updateEmployee, deleteEmployee, getEmployeeById } from '../api/employeeService';
 import { EmployeeInput } from '../validation/employee.schema';
 import { Alert } from 'react-native';
+import { useFocusEffect } from 'expo-router';
 
 export function useEmployees() {
   const [employees, setEmployees] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
   const [isPending, startTransition] = useTransition();
 
-  const fetchEmployees = useCallback(async (params?: any) => {
-    setLoading(true);
+  const fetchEmployees = useCallback(async (silent = false) => {
+    if (!silent) setLoading(true);
     try {
-      const response = await getEmployees(params);
+      const response = await getEmployees();
       if (response.success) {
-        startTransition(() => {
-          setEmployees(response.data);
-        });
+        setEmployees(response.data);
       }
     } catch (error) {
       console.error('Fetch employees failed', error);
-      Alert.alert('Error', 'Failed to load employees');
+      if (!silent) Alert.alert('Error', 'Failed to load employees');
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   }, []);
+
+  // Silent refresh when screen is focused
+  useFocusEffect(
+    useCallback(() => {
+      fetchEmployees(true);
+    }, [fetchEmployees])
+  );
 
   const addEmployee = async (data: EmployeeInput) => {
     try {
       const response = await createEmployee(data);
       if (response.success) {
-        await fetchEmployees();
+        await fetchEmployees(true);
         return { success: true };
       }
     } catch (error: any) {
@@ -43,7 +49,7 @@ export function useEmployees() {
     try {
       const response = await updateEmployee(id, data);
       if (response.success) {
-        await fetchEmployees();
+        await fetchEmployees(true);
         return { success: true };
       }
     } catch (error: any) {
@@ -57,7 +63,7 @@ export function useEmployees() {
     try {
       const response = await deleteEmployee(id);
       if (response.success) {
-        await fetchEmployees();
+        await fetchEmployees(true);
         return { success: true };
       }
     } catch (error: any) {

@@ -12,7 +12,7 @@ export const employeeSchema = z.object({
   nic: z.string().refine((val) => NIC_OLD_REGEX.test(val) || NIC_NEW_REGEX.test(val), {
     message: 'NIC must be 9 digits + V/X (old) or 12 digits (new)',
   }),
-  basicSalary: z.preprocess((val) => Number(val), z.number().min(10000, 'Minimum salary is Rs. 10,000')),
+  basicSalary: z.number().min(10000, 'Minimum salary is Rs. 10,000'),
   department: z.enum([
     'Production',
     'Processing',
@@ -20,13 +20,11 @@ export const employeeSchema = z.object({
     'Administration',
     'Logistics',
     'Maintenance',
-  ], {
-    errorMap: () => ({ message: 'Please select a valid department' }),
-  }),
+  ]),
   joinDate: z.string().min(1, 'Join date is required').refine((val) => !isNaN(Date.parse(val)), {
     message: 'Invalid date format',
   }),
-  status: z.enum(['Active', 'Inactive']).default('Active'),
+  status: z.enum(['Active', 'Inactive']),
 });
 
 export type EmployeeInput = z.infer<typeof employeeSchema>;

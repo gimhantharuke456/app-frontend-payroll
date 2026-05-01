@@ -48,7 +48,7 @@ export default function EmployeeListScreen() {
   );
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <FlatList
         data={employees}
         renderItem={renderItem}
@@ -67,7 +67,7 @@ export default function EmployeeListScreen() {
       >
         <Text style={styles.fabIcon}>+</Text>
       </TouchableOpacity>
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -75,6 +75,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#F9FBF9',
+    marginTop: 32,
   },
   listContent: {
     padding: 16,

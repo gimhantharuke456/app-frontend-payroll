@@ -134,6 +134,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#F1F8E9', // Very light green
+    marginTop: 32,
   },
   loaderContainer: {
     flex: 1,
