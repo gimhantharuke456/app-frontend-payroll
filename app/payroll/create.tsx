@@ -13,6 +13,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "expo-router";
@@ -78,183 +79,193 @@ export default function CreatePayrollScreen() {
   };
 
   return (
-    <KeyboardAvoidingView
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
-      style={styles.container}
-      keyboardVerticalOffset={Platform.OS === "ios" ? 100 : 0}
-    >
-      <ScrollView
-        contentContainerStyle={styles.content}
-        keyboardShouldPersistTaps="handled"
+    <SafeAreaView style={styles.container}>
+      <View style={styles.header}>
+        <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
+          <Text style={styles.backButtonText}>❮ Back</Text>
+        </TouchableOpacity>
+        <Text style={styles.headerTitle}>Add Payroll</Text>
+        <View style={{ width: 60 }} />
+      </View>
+
+      <KeyboardAvoidingView
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        style={{ flex: 1 }}
+        keyboardVerticalOffset={Platform.OS === "ios" ? 100 : 0}
       >
-        <View style={styles.form}>
-          <View style={styles.inputGroup}>
-            <Text style={styles.label}>Employee</Text>
+        <ScrollView
+          contentContainerStyle={styles.content}
+          keyboardShouldPersistTaps="handled"
+        >
+          <View style={styles.form}>
+            <View style={styles.inputGroup}>
+              <Text style={styles.label}>Employee</Text>
+              <TouchableOpacity
+                style={[styles.selector, errors.employeeId && styles.inputError]}
+                onPress={() => setShowEmployeeModal(true)}
+              >
+                <Text style={selectedEmployee ? styles.selectorText : styles.selectorPlaceholder}>
+                  {selectedEmployee ? `${selectedEmployee.name} (${selectedEmployee.employeeId})` : "Select an employee"}
+                </Text>
+              </TouchableOpacity>
+              {errors.employeeId && (
+                <Text style={styles.errorText}>{errors.employeeId.message}</Text>
+              )}
+            </View>
+
+            <View style={styles.inputGroup}>
+              <Text style={styles.label}>Month</Text>
+              <Controller
+                control={control}
+                name="month"
+                render={({ field: { onChange, value } }) => (
+                  <View style={styles.row}>
+                    {MONTHS.map((m, i) => (
+                      <TouchableOpacity
+                        key={i}
+                        style={[
+                          styles.monthChip,
+                          value === i + 1 && styles.monthChipActive,
+                        ]}
+                        onPress={() => onChange(i + 1)}
+                      >
+                        <Text style={[styles.monthChipText, value === i + 1 && styles.monthChipTextActive]}>
+                          {m.slice(0, 3)}
+                        </Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                )}
+              />
+              {errors.month && (
+                <Text style={styles.errorText}>{errors.month.message}</Text>
+              )}
+            </View>
+
+            <View style={styles.inputGroup}>
+              <Text style={styles.label}>Year</Text>
+              <Controller
+                control={control}
+                name="year"
+                render={({ field: { onChange, onBlur, value } }) => (
+                  <TextInput
+                    style={[styles.input, errors.year && styles.inputError]}
+                    onBlur={onBlur}
+                    onChangeText={(val) => onChange(Number(val))}
+                    value={value?.toString()}
+                    placeholder={new Date().getFullYear().toString()}
+                    keyboardType="numeric"
+                  />
+                )}
+              />
+              {errors.year && (
+                <Text style={styles.errorText}>{errors.year.message}</Text>
+              )}
+            </View>
+
+            <View style={styles.inputGroup}>
+              <Text style={styles.label}>Overtime Hours</Text>
+              <Controller
+                control={control}
+                name="overtimeHours"
+                render={({ field: { onChange, onBlur, value } }) => (
+                  <TextInput
+                    style={[styles.input, errors.overtimeHours && styles.inputError]}
+                    onBlur={onBlur}
+                    onChangeText={(val) => onChange(Number(val || 0))}
+                    value={value?.toString()}
+                    placeholder="0"
+                    keyboardType="numeric"
+                  />
+                )}
+              />
+              {errors.overtimeHours && (
+                <Text style={styles.errorText}>{errors.overtimeHours.message}</Text>
+              )}
+            </View>
+
+            <View style={styles.inputGroup}>
+              <Text style={styles.label}>Bonus (LKR)</Text>
+              <Controller
+                control={control}
+                name="bonus"
+                render={({ field: { onChange, onBlur, value } }) => (
+                  <TextInput
+                    style={[styles.input, errors.bonus && styles.inputError]}
+                    onBlur={onBlur}
+                    onChangeText={(val) => onChange(Number(val || 0))}
+                    value={value?.toString()}
+                    placeholder="0"
+                    keyboardType="numeric"
+                  />
+                )}
+              />
+              {errors.bonus && (
+                <Text style={styles.errorText}>{errors.bonus.message}</Text>
+              )}
+            </View>
+
+            <View style={styles.inputGroup}>
+              <Text style={styles.label}>Deductions (LKR)</Text>
+              <Controller
+                control={control}
+                name="deductions"
+                render={({ field: { onChange, onBlur, value } }) => (
+                  <TextInput
+                    style={[styles.input, errors.deductions && styles.inputError]}
+                    onBlur={onBlur}
+                    onChangeText={(val) => onChange(Number(val || 0))}
+                    value={value?.toString()}
+                    placeholder="0"
+                    keyboardType="numeric"
+                  />
+                )}
+              />
+              {errors.deductions && (
+                <Text style={styles.errorText}>{errors.deductions.message}</Text>
+              )}
+            </View>
+
+            <View style={styles.inputGroup}>
+              <Text style={styles.label}>Payment Status</Text>
+              <Controller
+                control={control}
+                name="paymentStatus"
+                render={({ field: { onChange, value } }) => (
+                  <View style={styles.statusRow}>
+                    {STATUS_OPTIONS.map((status) => (
+                      <TouchableOpacity
+                        key={status}
+                        style={[
+                          styles.statusChip,
+                          value === status && styles.statusChipActive,
+                        ]}
+                        onPress={() => onChange(status)}
+                      >
+                        <Text style={[styles.statusChipText, value === status && styles.statusChipTextActive]}>
+                          {status}
+                        </Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                )}
+              />
+            </View>
+
             <TouchableOpacity
-              style={[styles.selector, errors.employeeId && styles.inputError]}
-              onPress={() => setShowEmployeeModal(true)}
+              style={styles.submitButton}
+              onPress={handleSubmit(onSubmit)}
+              disabled={submitting}
             >
-              <Text style={selectedEmployee ? styles.selectorText : styles.selectorPlaceholder}>
-                {selectedEmployee ? `${selectedEmployee.name} (${selectedEmployee.employeeId})` : "Select an employee"}
-              </Text>
+              {submitting ? (
+                <ActivityIndicator color="#fff" />
+              ) : (
+                <Text style={styles.submitButtonText}>Create Payroll</Text>
+              )}
             </TouchableOpacity>
-            {errors.employeeId && (
-              <Text style={styles.errorText}>{errors.employeeId.message}</Text>
-            )}
           </View>
-
-          <View style={styles.inputGroup}>
-            <Text style={styles.label}>Month</Text>
-            <Controller
-              control={control}
-              name="month"
-              render={({ field: { onChange, value } }) => (
-                <View style={styles.row}>
-                  {MONTHS.map((m, i) => (
-                    <TouchableOpacity
-                      key={i}
-                      style={[
-                        styles.monthChip,
-                        value === i + 1 && styles.monthChipActive,
-                      ]}
-                      onPress={() => onChange(i + 1)}
-                    >
-                      <Text style={[styles.monthChipText, value === i + 1 && styles.monthChipTextActive]}>
-                        {m.slice(0, 3)}
-                      </Text>
-                    </TouchableOpacity>
-                  ))}
-                </View>
-              )}
-            />
-            {errors.month && (
-              <Text style={styles.errorText}>{errors.month.message}</Text>
-            )}
-          </View>
-
-          <View style={styles.inputGroup}>
-            <Text style={styles.label}>Year</Text>
-            <Controller
-              control={control}
-              name="year"
-              render={({ field: { onChange, onBlur, value } }) => (
-                <TextInput
-                  style={[styles.input, errors.year && styles.inputError]}
-                  onBlur={onBlur}
-                  onChangeText={(val) => onChange(Number(val))}
-                  value={value?.toString()}
-                  placeholder={new Date().getFullYear().toString()}
-                  keyboardType="numeric"
-                />
-              )}
-            />
-            {errors.year && (
-              <Text style={styles.errorText}>{errors.year.message}</Text>
-            )}
-          </View>
-
-          <View style={styles.inputGroup}>
-            <Text style={styles.label}>Overtime Hours</Text>
-            <Controller
-              control={control}
-              name="overtimeHours"
-              render={({ field: { onChange, onBlur, value } }) => (
-                <TextInput
-                  style={[styles.input, errors.overtimeHours && styles.inputError]}
-                  onBlur={onBlur}
-                  onChangeText={(val) => onChange(Number(val || 0))}
-                  value={value?.toString()}
-                  placeholder="0"
-                  keyboardType="numeric"
-                />
-              )}
-            />
-            {errors.overtimeHours && (
-              <Text style={styles.errorText}>{errors.overtimeHours.message}</Text>
-            )}
-          </View>
-
-          <View style={styles.inputGroup}>
-            <Text style={styles.label}>Bonus (LKR)</Text>
-            <Controller
-              control={control}
-              name="bonus"
-              render={({ field: { onChange, onBlur, value } }) => (
-                <TextInput
-                  style={[styles.input, errors.bonus && styles.inputError]}
-                  onBlur={onBlur}
-                  onChangeText={(val) => onChange(Number(val || 0))}
-                  value={value?.toString()}
-                  placeholder="0"
-                  keyboardType="numeric"
-                />
-              )}
-            />
-            {errors.bonus && (
-              <Text style={styles.errorText}>{errors.bonus.message}</Text>
-            )}
-          </View>
-
-          <View style={styles.inputGroup}>
-            <Text style={styles.label}>Deductions (LKR)</Text>
-            <Controller
-              control={control}
-              name="deductions"
-              render={({ field: { onChange, onBlur, value } }) => (
-                <TextInput
-                  style={[styles.input, errors.deductions && styles.inputError]}
-                  onBlur={onBlur}
-                  onChangeText={(val) => onChange(Number(val || 0))}
-                  value={value?.toString()}
-                  placeholder="0"
-                  keyboardType="numeric"
-                />
-              )}
-            />
-            {errors.deductions && (
-              <Text style={styles.errorText}>{errors.deductions.message}</Text>
-            )}
-          </View>
-
-          <View style={styles.inputGroup}>
-            <Text style={styles.label}>Payment Status</Text>
-            <Controller
-              control={control}
-              name="paymentStatus"
-              render={({ field: { onChange, value } }) => (
-                <View style={styles.statusRow}>
-                  {STATUS_OPTIONS.map((status) => (
-                    <TouchableOpacity
-                      key={status}
-                      style={[
-                        styles.statusChip,
-                        value === status && styles.statusChipActive,
-                      ]}
-                      onPress={() => onChange(status)}
-                    >
-                      <Text style={[styles.statusChipText, value === status && styles.statusChipTextActive]}>
-                        {status}
-                      </Text>
-                    </TouchableOpacity>
-                  ))}
-                </View>
-              )}
-            />
-          </View>
-
-          <TouchableOpacity
-            style={styles.submitButton}
-            onPress={handleSubmit(onSubmit)}
-            disabled={submitting}
-          >
-            {submitting ? (
-              <ActivityIndicator color="#fff" />
-            ) : (
-              <Text style={styles.submitButtonText}>Create Payroll</Text>
-            )}
-          </TouchableOpacity>
-        </View>
-      </ScrollView>
+        </ScrollView>
+      </KeyboardAvoidingView>
 
       <Modal
         visible={showEmployeeModal}
@@ -297,12 +308,36 @@ export default function CreatePayrollScreen() {
           </View>
         </View>
       </Modal>
-    </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#F9FBF9", marginTop: 32 },
+  container: { flex: 1, backgroundColor: "#F9FBF9" },
+  header: {
+    height: 100,
+    paddingTop: 40,
+    paddingHorizontal: 16,
+    backgroundColor: "#fff",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    borderBottomWidth: 1,
+    borderBottomColor: "#E8F5E9",
+  },
+  headerTitle: {
+    fontSize: 20,
+    fontWeight: "bold",
+    color: "#1B5E20",
+  },
+  backButton: {
+    width: 60,
+  },
+  backButtonText: {
+    fontSize: 16,
+    color: "#2E7D32",
+    fontWeight: "600",
+  },
   content: { padding: 20, paddingBottom: 40 },
   form: {
     backgroundColor: "#fff", borderRadius: 16, padding: 20,

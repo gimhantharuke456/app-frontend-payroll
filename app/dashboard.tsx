@@ -159,10 +159,10 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#F9FBF9',
-    marginTop: 32,
+    paddingTop: 10,
   },
   header: {
-    paddingTop: 10,
+    paddingTop: 40,
     paddingBottom: 20,
     paddingHorizontal: 24,
     backgroundColor: '#fff',

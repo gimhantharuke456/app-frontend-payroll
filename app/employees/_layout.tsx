@@ -4,10 +4,7 @@ export default function EmployeesLayout() {
   return (
     <Stack
       screenOptions={{
-        headerShown: true,
-        headerStyle: { backgroundColor: "#fff" },
-        headerTintColor: "#1B5E20",
-        headerTitleStyle: { fontWeight: "bold" },
+        headerShown: false,
       }}
     >
       <Stack.Screen name="index" options={{ title: "Employee List" }} />

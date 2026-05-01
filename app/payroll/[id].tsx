@@ -286,7 +286,7 @@ export default function EditPayrollScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#F9FBF9", marginTop: 32 },
+  container: { flex: 1, backgroundColor: "#F9FBF9", paddingTop: 16 },
   loadingContainer: { flex: 1, justifyContent: "center", alignItems: "center", backgroundColor: "#F9FBF9" },
   content: { padding: 20, paddingBottom: 40 },
   form: {

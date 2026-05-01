@@ -60,6 +60,14 @@ export default function EditEmployeeScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
+      <View style={styles.header}>
+        <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
+          <Text style={styles.backButtonText}>❮ Back</Text>
+        </TouchableOpacity>
+        <Text style={styles.headerTitle}>Edit Employee</Text>
+        <View style={{ width: 60 }} />
+      </View>
+
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.form}>
           <View style={styles.inputGroup}>
@@ -155,7 +163,30 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#F9FBF9',
-    marginTop: 32,
+  },
+  header: {
+    height: 100,
+    paddingTop: 40,
+    paddingHorizontal: 16,
+    backgroundColor: '#fff',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    borderBottomWidth: 1,
+    borderBottomColor: '#E8F5E9',
+  },
+  headerTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#1B5E20',
+  },
+  backButton: {
+    width: 60,
+  },
+  backButtonText: {
+    fontSize: 16,
+    color: '#2E7D32',
+    fontWeight: '600',
   },
   content: {
     padding: 20,

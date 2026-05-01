@@ -57,158 +57,168 @@ export default function CreateEmployeeScreen() {
   };
 
   return (
-    <KeyboardAvoidingView
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
-      style={styles.container}
-      keyboardVerticalOffset={Platform.OS === "ios" ? 100 : 0}
-    >
-      <ScrollView
-        contentContainerStyle={styles.content}
-        keyboardShouldPersistTaps="handled"
+    <SafeAreaView style={styles.container}>
+      <View style={styles.header}>
+        <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
+          <Text style={styles.backButtonText}>❮ Back</Text>
+        </TouchableOpacity>
+        <Text style={styles.headerTitle}>Add Employee</Text>
+        <View style={{ width: 60 }} />
+      </View>
+
+      <KeyboardAvoidingView
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        style={{ flex: 1 }}
+        keyboardVerticalOffset={Platform.OS === "ios" ? 100 : 0}
       >
-        <View style={styles.form}>
-          <View style={styles.inputGroup}>
-            <Text style={styles.label}>Employee ID</Text>
-            <Controller
-              control={control}
-              name="employeeId"
-              render={({ field: { onChange, onBlur, value } }) => (
-                <TextInput
-                  style={[styles.input, errors.employeeId && styles.inputError]}
-                  onBlur={onBlur}
-                  onChangeText={onChange}
-                  value={value}
-                  placeholder="EMP001"
-                  autoCapitalize="characters"
-                />
+        <ScrollView
+          contentContainerStyle={styles.content}
+          keyboardShouldPersistTaps="handled"
+        >
+          <View style={styles.form}>
+            <View style={styles.inputGroup}>
+              <Text style={styles.label}>Employee ID</Text>
+              <Controller
+                control={control}
+                name="employeeId"
+                render={({ field: { onChange, onBlur, value } }) => (
+                  <TextInput
+                    style={[styles.input, errors.employeeId && styles.inputError]}
+                    onBlur={onBlur}
+                    onChangeText={onChange}
+                    value={value}
+                    placeholder="EMP001"
+                    autoCapitalize="characters"
+                  />
+                )}
+              />
+              {errors.employeeId && (
+                <Text style={styles.errorText}>{errors.employeeId.message}</Text>
               )}
-            />
-            {errors.employeeId && (
-              <Text style={styles.errorText}>{errors.employeeId.message}</Text>
-            )}
-          </View>
+            </View>
 
-          <View style={styles.inputGroup}>
-            <Text style={styles.label}>Full Name</Text>
-            <Controller
-              control={control}
-              name="name"
-              render={({ field: { onChange, onBlur, value } }) => (
-                <TextInput
-                  style={[styles.input, errors.name && styles.inputError]}
-                  onBlur={onBlur}
-                  onChangeText={onChange}
-                  value={value}
-                  placeholder="Saman Perera"
-                />
+            <View style={styles.inputGroup}>
+              <Text style={styles.label}>Full Name</Text>
+              <Controller
+                control={control}
+                name="name"
+                render={({ field: { onChange, onBlur, value } }) => (
+                  <TextInput
+                    style={[styles.input, errors.name && styles.inputError]}
+                    onBlur={onBlur}
+                    onChangeText={onChange}
+                    value={value}
+                    placeholder="Saman Perera"
+                  />
+                )}
+              />
+              {errors.name && (
+                <Text style={styles.errorText}>{errors.name.message}</Text>
               )}
-            />
-            {errors.name && (
-              <Text style={styles.errorText}>{errors.name.message}</Text>
-            )}
-          </View>
+            </View>
 
-          <View style={styles.inputGroup}>
-            <Text style={styles.label}>Email Address</Text>
-            <Controller
-              control={control}
-              name="email"
-              render={({ field: { onChange, onBlur, value } }) => (
-                <TextInput
-                  style={[styles.input, errors.email && styles.inputError]}
-                  onBlur={onBlur}
-                  onChangeText={onChange}
-                  value={value}
-                  placeholder="saman@example.com"
-                  keyboardType="email-address"
-                  autoCapitalize="none"
-                />
+            <View style={styles.inputGroup}>
+              <Text style={styles.label}>Email Address</Text>
+              <Controller
+                control={control}
+                name="email"
+                render={({ field: { onChange, onBlur, value } }) => (
+                  <TextInput
+                    style={[styles.input, errors.email && styles.inputError]}
+                    onBlur={onBlur}
+                    onChangeText={onChange}
+                    value={value}
+                    placeholder="saman@example.com"
+                    keyboardType="email-address"
+                    autoCapitalize="none"
+                  />
+                )}
+              />
+              {errors.email && (
+                <Text style={styles.errorText}>{errors.email.message}</Text>
               )}
-            />
-            {errors.email && (
-              <Text style={styles.errorText}>{errors.email.message}</Text>
-            )}
-          </View>
+            </View>
 
-          <View style={styles.inputGroup}>
-            <Text style={styles.label}>Phone Number</Text>
-            <Controller
-              control={control}
-              name="phone"
-              render={({ field: { onChange, onBlur, value } }) => (
-                <TextInput
-                  style={[styles.input, errors.phone && styles.inputError]}
-                  onBlur={onBlur}
-                  onChangeText={onChange}
-                  value={value}
-                  placeholder="0771234567"
-                  keyboardType="phone-pad"
-                />
+            <View style={styles.inputGroup}>
+              <Text style={styles.label}>Phone Number</Text>
+              <Controller
+                control={control}
+                name="phone"
+                render={({ field: { onChange, onBlur, value } }) => (
+                  <TextInput
+                    style={[styles.input, errors.phone && styles.inputError]}
+                    onBlur={onBlur}
+                    onChangeText={onChange}
+                    value={value}
+                    placeholder="0771234567"
+                    keyboardType="phone-pad"
+                  />
+                )}
+              />
+              {errors.phone && (
+                <Text style={styles.errorText}>{errors.phone.message}</Text>
               )}
-            />
-            {errors.phone && (
-              <Text style={styles.errorText}>{errors.phone.message}</Text>
-            )}
-          </View>
+            </View>
 
-          <View style={styles.inputGroup}>
-            <Text style={styles.label}>NIC Number</Text>
-            <Controller
-              control={control}
-              name="nic"
-              render={({ field: { onChange, onBlur, value } }) => (
-                <TextInput
-                  style={[styles.input, errors.nic && styles.inputError]}
-                  onBlur={onBlur}
-                  onChangeText={onChange}
-                  value={value}
-                  placeholder="951234567V or 199512345678"
-                />
+            <View style={styles.inputGroup}>
+              <Text style={styles.label}>NIC Number</Text>
+              <Controller
+                control={control}
+                name="nic"
+                render={({ field: { onChange, onBlur, value } }) => (
+                  <TextInput
+                    style={[styles.input, errors.nic && styles.inputError]}
+                    onBlur={onBlur}
+                    onChangeText={onChange}
+                    value={value}
+                    placeholder="951234567V or 199512345678"
+                  />
+                )}
+              />
+              {errors.nic && (
+                <Text style={styles.errorText}>{errors.nic.message}</Text>
               )}
-            />
-            {errors.nic && (
-              <Text style={styles.errorText}>{errors.nic.message}</Text>
-            )}
-          </View>
+            </View>
 
-          <View style={styles.inputGroup}>
-            <Text style={styles.label}>Basic Salary (LKR)</Text>
-            <Controller
-              control={control}
-              name="basicSalary"
-              render={({ field: { onChange, onBlur, value } }) => (
-                <TextInput
-                  style={[
-                    styles.input,
-                    errors.basicSalary && styles.inputError,
-                  ]}
-                  onBlur={onBlur}
-                  onChangeText={(val) => onChange(Number(val))}
-                  value={value?.toString()}
-                  placeholder="50000"
-                  keyboardType="numeric"
-                />
+            <View style={styles.inputGroup}>
+              <Text style={styles.label}>Basic Salary (LKR)</Text>
+              <Controller
+                control={control}
+                name="basicSalary"
+                render={({ field: { onChange, onBlur, value } }) => (
+                  <TextInput
+                    style={[
+                      styles.input,
+                      errors.basicSalary && styles.inputError,
+                    ]}
+                    onBlur={onBlur}
+                    onChangeText={(val) => onChange(Number(val))}
+                    value={value?.toString()}
+                    placeholder="50000"
+                    keyboardType="numeric"
+                  />
+                )}
+              />
+              {errors.basicSalary && (
+                <Text style={styles.errorText}>{errors.basicSalary.message}</Text>
               )}
-            />
-            {errors.basicSalary && (
-              <Text style={styles.errorText}>{errors.basicSalary.message}</Text>
-            )}
-          </View>
+            </View>
 
-          <TouchableOpacity
-            style={styles.submitButton}
-            onPress={handleSubmit(onSubmit)}
-            disabled={submitting}
-          >
-            {submitting ? (
-              <ActivityIndicator color="#fff" />
-            ) : (
-              <Text style={styles.submitButtonText}>Create Employee</Text>
-            )}
-          </TouchableOpacity>
-        </View>
-      </ScrollView>
-    </KeyboardAvoidingView>
+            <TouchableOpacity
+              style={styles.submitButton}
+              onPress={handleSubmit(onSubmit)}
+              disabled={submitting}
+            >
+              {submitting ? (
+                <ActivityIndicator color="#fff" />
+              ) : (
+                <Text style={styles.submitButtonText}>Create Employee</Text>
+              )}
+            </TouchableOpacity>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 }
 
@@ -216,7 +226,30 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#F9FBF9",
-    marginTop: 32,
+  },
+  header: {
+    height: 100,
+    paddingTop: 40,
+    paddingHorizontal: 16,
+    backgroundColor: "#fff",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    borderBottomWidth: 1,
+    borderBottomColor: "#E8F5E9",
+  },
+  headerTitle: {
+    fontSize: 20,
+    fontWeight: "bold",
+    color: "#1B5E20",
+  },
+  backButton: {
+    width: 60,
+  },
+  backButtonText: {
+    fontSize: 16,
+    color: "#2E7D32",
+    fontWeight: "600",
   },
   content: {
     padding: 20,
