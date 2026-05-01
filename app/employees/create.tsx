@@ -59,7 +59,10 @@ export default function CreateEmployeeScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
+        <TouchableOpacity
+          onPress={() => router.back()}
+          style={styles.backButton}
+        >
           <Text style={styles.backButtonText}>❮ Back</Text>
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Add Employee</Text>
@@ -83,7 +86,10 @@ export default function CreateEmployeeScreen() {
                 name="employeeId"
                 render={({ field: { onChange, onBlur, value } }) => (
                   <TextInput
-                    style={[styles.input, errors.employeeId && styles.inputError]}
+                    style={[
+                      styles.input,
+                      errors.employeeId && styles.inputError,
+                    ]}
                     onBlur={onBlur}
                     onChangeText={onChange}
                     value={value}
@@ -93,7 +99,9 @@ export default function CreateEmployeeScreen() {
                 )}
               />
               {errors.employeeId && (
-                <Text style={styles.errorText}>{errors.employeeId.message}</Text>
+                <Text style={styles.errorText}>
+                  {errors.employeeId.message}
+                </Text>
               )}
             </View>
 
@@ -200,7 +208,9 @@ export default function CreateEmployeeScreen() {
                 )}
               />
               {errors.basicSalary && (
-                <Text style={styles.errorText}>{errors.basicSalary.message}</Text>
+                <Text style={styles.errorText}>
+                  {errors.basicSalary.message}
+                </Text>
               )}
             </View>
 
@@ -228,8 +238,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#F9FBF9",
   },
   header: {
-    height: 100,
-    paddingTop: 40,
+    height: 80,
     paddingHorizontal: 16,
     backgroundColor: "#fff",
     flexDirection: "row",

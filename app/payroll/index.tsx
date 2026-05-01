@@ -16,7 +16,10 @@ export default function PayrollListScreen() {
   const { payrolls, loading, removePayroll } = usePayroll();
   const { employees } = useEmployees();
 
-  const getEmployeeName = (employeeId: string) => {
+  const getEmployeeName = (employeeId: any) => {
+    if (typeof employeeId === 'object' && employeeId !== null) {
+      return employeeId.name;
+    }
     const emp = employees.find(e => e._id === employeeId || e.employeeId === employeeId);
     return emp ? emp.name : 'Unknown';
   };
